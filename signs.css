@@ -1,0 +1,35 @@
+.sign-main{padding-bottom:18px}
+.sign-intro{max-width:64ch}
+.sign-action-row{margin:12px 0 24px}
+.sign-action-row .btn{text-decoration:none}
+.sign-settings{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:16px 0}
+.sign-settings label{display:grid;gap:6px;min-width:0;font-size:.88rem;color:var(--muted)}
+.sign-settings select,.sign-settings input{width:100%;max-width:100%;font:inherit;min-height:44px;background:var(--page);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:8px}
+.sign-settings select:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+.sign-section{margin-top:34px;scroll-margin-top:14px}
+.sign-group{margin:21px 0}
+.sign-group h3{margin-bottom:10px}
+.sign-gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(150px,100%),1fr));gap:10px}
+.sign-gallery article{display:flex;flex-direction:column;justify-content:space-between;gap:8px;border:1px solid var(--line);border-radius:10px;padding:10px;overflow-wrap:anywhere;background:var(--surface)}
+.sign-gallery h4{margin:0;font-size:.88rem;line-height:1.35}
+.sign-gallery p{margin:4px 0 0;font-size:.8rem}
+.sign-visual{margin:0;width:100%;display:grid;justify-items:center;gap:6px}
+.sign-visual a,.sign-visual__surface{display:grid;place-items:center;min-height:70px;width:100%;border-radius:8px;background:#fff;border:1px solid #d6ddd9;padding:5px}
+.sign-visual img{display:block;width:auto;max-width:100%;height:auto;max-height:250px;object-fit:contain}
+.sign-gallery img{max-height:105px}
+.sign-gallery .sign-visual a{min-height:90px}
+.sign-visual figcaption{font-size:.77rem;text-align:center;margin:0}
+.sign-visual--quiz a,.sign-visual--quiz .sign-visual__surface{min-height:140px;padding:16px}
+.sign-visual--quiz img{min-width:min(180px,100%);max-width:100%;max-height:min(310px,50vh)}
+.sign-visual--note img{max-height:520px}
+.sign-prompt{margin-top:0;font-size:clamp(1.42rem,4vw,2.1rem);line-height:1.2}
+.sign-feedback{margin-top:18px}
+.sign-reveal-actions{margin-top:18px}
+.sign-reveal-actions .sign-correct{background:var(--good);border-color:var(--good-edge);color:var(--good-ink)}
+.sign-reveal-actions .sign-wrong{background:var(--bad);border-color:var(--bad-edge);color:var(--bad-ink)}
+.sign-result-list{padding-left:22px}
+.sign-result-list li{margin-block:8px}
+.sign-missing{display:block;padding:18px;color:#444;font-size:.9rem;text-align:center}
+.sign-note{white-space:pre-wrap;overflow-wrap:anywhere}
+.sign-archive{scroll-margin-top:14px}
+@media(max-width:620px){.sign-settings{grid-template-columns:1fr}.sign-action-row .btn{width:100%;text-align:center}.sign-gallery{grid-template-columns:repeat(2,minmax(0,1fr))}}
