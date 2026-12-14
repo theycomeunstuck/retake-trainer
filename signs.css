@@ -33,3 +33,14 @@
 .sign-note{white-space:pre-wrap;overflow-wrap:anywhere}
 .sign-archive{scroll-margin-top:14px}
 @media(max-width:620px){.sign-settings{grid-template-columns:1fr}.sign-action-row .btn{width:100%;text-align:center}.sign-gallery{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+.sign-choice-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:16px 0}
+.sign-choice-option{justify-content:flex-start;align-items:flex-start;gap:10px;padding:12px;min-height:50px;text-align:left;overflow-wrap:anywhere;line-height:1.35}
+.sign-choice-option:enabled:hover{border-color:var(--pick-line);background:var(--pick)}
+.sign-choice-option:disabled{opacity:1;cursor:default}
+.sign-choice-index{display:grid;place-items:center;flex:none;width:24px;height:24px;border:1px solid currentColor;border-radius:6px;font-size:.8rem}
+.sign-choice-label{min-width:0;margin-block:2px}
+.sign-choice-option.sign-choice-right{background:var(--good);color:var(--good-ink);border-color:var(--good-edge)}
+.sign-choice-option.sign-choice-miss{background:var(--bad);color:var(--bad-ink);border-color:var(--bad-edge)}
+.sign-feedback p:last-child{margin-bottom:0}
+@media(max-width:620px){.sign-choice-options{grid-template-columns:1fr}}
