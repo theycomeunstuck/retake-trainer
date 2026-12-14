@@ -53,6 +53,11 @@ function topicSection(){
 }
 function home(){
  root.append(el('p','Экзамен / самостоятельная подготовка','eyebrow'),el('h1','Тренажёр к пересдаче'),el('p','Разбери вопросы по темам или потренируйся в экзаменационном режиме.','muted'));
+ const guideTemplate=document.getElementById('guide-template');
+ if(guideTemplate){const content=guideTemplate.content.cloneNode(true),guide=content.querySelector('#guide');
+  if(location.hash==='#guide'){guide.open=true;requestAnimationFrame(()=>guide.scrollIntoView({block:'start'}))}
+  root.append(content);
+ }
  root.append(statRow([[N,'в банке'],[seen().length,'уже отвечено'],[mastered().length,'верно в последний раз'],[misses().length,'требуют повторения']]));
  if(!storageOK)root.append(el('p','Браузер не разрешил постоянное сохранение. До закрытия вкладки тренировка продолжит работать.','callout warn'));
  if(mem.active){const s=mem.active,area=box('status row split');area.append(el('b',modeName(s)+' · вопрос '+(s.at+1)+' из '+s.order.length),btn('Продолжить',()=>{abandon=null;screen='quiz';render();resetView()}));root.append(area)}

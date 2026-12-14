@@ -27,3 +27,15 @@ html{background:var(--page);color:var(--ink)}header,.card,.panel,.option,input[t
 .topic-card progress{margin:2px 0 7px}
 .topic-card .btn{margin-top:0}
 @media(max-width:720px){.topic-grid{grid-template-columns:1fr}}
+
+.intro-guide{margin:16px 0 22px;padding:0;scroll-margin-top:16px}
+.intro-guide-toggle{display:flex;align-items:center;gap:12px;padding:14px 18px;font-size:1rem}
+.intro-guide-toggle::before{content:'▸';font-size:1rem}
+.intro-guide[open]>.intro-guide-toggle::before{content:'▾'}
+.intro-guide-time{font-size:.84rem;margin-left:auto;white-space:nowrap;opacity:.82}
+.intro-guide-body{padding:0 18px 18px;max-width:76ch}
+.intro-guide-body ol{padding-left:1.55rem}
+.intro-guide-body li+li{margin-top:.75rem}
+.intro-guide-examples{border-top:1px solid currentColor;padding-top:.7rem;margin-top:1rem;margin-bottom:1.15rem}
+.intro-guide-examples>summary{font-size:1rem}
+#topic-blocks-title{scroll-margin-top:16px}
