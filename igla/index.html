@@ -1,0 +1,561 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="description" content="Тёмный сайт-конспект в формате билетов по бортовому источнику питания (БИП), приводу ПАД, боевому снаряжению 9Н312Ф и взрывателю 9Э249 ПЗРК 9К38 «Игла».">
+  <title>ПЗРК 9К38 «Игла» – конспект по БИП и боевой части</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css?v=2">
+  <script defer src="data.js?v=2"></script>
+  <script defer src="app.js?v=2"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Перейти к содержимому</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="header-brand">
+        <a class="back-link" href="../index.html" aria-label="Вернуться в Практикум">← Практикум</a>
+        <span class="brand-title">ПЗРК 9К38 «Игла» – БИП и БЧ</span>
+      </div>
+      <nav class="header-nav" aria-label="Разделы конспекта">
+        <a href="#stand-fuze">Замыкания 9Э249</a>
+        <a href="#stand-bip">Механика БИП</a>
+        <a href="#tickets-section">Билеты</a>
+        <a href="#summary-specs">Шпаргалка ТХ</a>
+        <a href="#figures-atlas">Рисунки</a>
+        <a href="#prof-questions">Вопросы</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="page-shell">
+    <aside class="sidebar" aria-label="Оглавление и прогресс">
+      <div class="sidebar-progress">
+        <div class="progress-row">
+          <span class="progress-label">Выучено билетов</span>
+          <span class="progress-count" id="progress-count">0 / 8</span>
+        </div>
+        <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="8" aria-valuenow="0" aria-label="Прогресс изучения билетов" id="progress-bar">
+          <div class="progress-fill" id="progress-fill"></div>
+        </div>
+      </div>
+
+      <div class="sidebar-group">
+        <p class="sidebar-group-title">Интерактив и шпаргалка</p>
+        <ul class="toc-list">
+          <li><a class="toc-link" href="#stand-fuze"><span class="toc-dot" data-block="mechanics"></span><span class="toc-text">Стенд А: взведение и замыкания 9Э249</span></a></li>
+          <li><a class="toc-link" href="#stand-bip"><span class="toc-dot" data-block="bip"></span><span class="toc-text">Стенд Б: турбогенератор и стабилизация БИП</span></a></li>
+          <li><a class="toc-link" href="#summary-specs"><span class="toc-dot" data-block="warhead"></span><span class="toc-text">Сводная таблица всех ТХ</span></a></li>
+          <li><a class="toc-link" href="#figures-atlas"><span class="toc-dot" data-block="bip"></span><span class="toc-text">Атлас рисунков (9 схем)</span></a></li>
+          <li><a class="toc-link" href="#prof-questions"><span class="toc-dot" data-block="warhead"></span><span class="toc-text">10 каверзных вопросов</span></a></li>
+        </ul>
+      </div>
+
+      <div class="sidebar-group">
+        <p class="sidebar-group-title">Билеты (1–8)</p>
+        <ul class="toc-list" id="sidebar-tickets"></ul>
+      </div>
+
+      <button type="button" class="sidebar-reset" id="reset-progress">Сбросить отметки</button>
+    </aside>
+
+    <main id="main-content" class="content-col" tabindex="-1">
+      <nav class="mobile-nav" aria-label="Быстрый переход">
+        <a href="#stand-fuze">Замыкания 9Э249</a>
+        <a href="#stand-bip">Механика БИП</a>
+        <a href="#tickets-section">Билеты (8)</a>
+        <a href="#summary-specs">Шпаргалка ТХ</a>
+        <a href="#figures-atlas">Рисунки (9)</a>
+        <a href="#prof-questions">Вопросы (10)</a>
+      </nav>
+
+      <section class="hero" aria-labelledby="page-title">
+        <h1 id="page-title">Бортовой источник питания и боевое снаряжение ЗУР 9М39</h1>
+        <p class="hero-lead">Конспект в формате 8 экзаменационных билетов с упором на физику, устройство и механику всех замыканий – от раскрутки ротора турбогенератора БИП до срабатывания ПДУ, В1, ГМД1, ГМД2 и взрывного генератора.</p>
+        <p class="hero-source">Источник: учебное пособие ТПУ «Устройство и эксплуатация ПЗРК 9К38 «Игла»» (В.И. Байдаков, И.Е. Акулов и др., 2020). Страницы указаны по оригиналу пособия.</p>
+
+        <div class="missile-map" aria-label="Схема четырёх отсеков ЗУР 9М39 и связей между ними">
+          <svg viewBox="0 0 820 154" role="img" aria-label="Четыре отсека ракеты 9М39: ОГС, рулевой отсек с ПАД и БИП, отсек БЧ 9Н312Ф с взрывателем 9Э249 и ВГ, отсек ДУ с МД и СД">
+            <defs>
+              <marker id="arr-steel" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M0,1 L9,5 L0,9 z" fill="#5ea9d6"/>
+              </marker>
+              <marker id="arr-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M0,1 L9,5 L0,9 z" fill="#e5a644"/>
+              </marker>
+              <marker id="arr-signal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M0,1 L9,5 L0,9 z" fill="#d96b52"/>
+              </marker>
+            </defs>
+
+            <!-- Nose cone -->
+            <path d="M18 68 Q40 34 78 34 L78 102 Q40 102 18 68 Z" fill="#18222c" stroke="#3b4b5e" stroke-width="1.5"/>
+            <line x1="6" y1="68" x2="18" y2="68" stroke="#96a6b8" stroke-width="2.5"/>
+
+            <!-- Compartment 1: OGS -->
+            <g class="map-section" role="button" tabindex="0" data-jump="#ticket-8" aria-label="Отсек 1: ОГС. Перейти к билету 8">
+              <rect class="hull" x="78" y="34" width="144" height="68" rx="4" fill="#16202a" stroke="#3b4b5e" stroke-width="1.5"/>
+              <text x="150" y="56" text-anchor="middle" fill="#96a6b8" font-size="11" font-family="IBM Plex Mono, monospace">1 отсек</text>
+              <text x="150" y="74" text-anchor="middle" fill="#e8edf2" font-size="14" font-weight="600" font-family="IBM Plex Sans, sans-serif">ОГС</text>
+              <text x="150" y="90" text-anchor="middle" fill="#96a6b8" font-size="10.5" font-family="IBM Plex Sans, sans-serif">координатор · АП</text>
+            </g>
+
+            <!-- Compartment 2: Steering / BIP / PAD -->
+            <g class="map-section" role="button" tabindex="0" data-jump="#ticket-1" aria-label="Отсек 2: рулевой отсек, ПАД и БИП. Перейти к билету 1">
+              <rect class="hull" x="234" y="34" width="174" height="68" rx="4" fill="#152432" stroke="#5ea9d6" stroke-width="1.8"/>
+              <text x="321" y="56" text-anchor="middle" fill="#7fc1e8" font-size="11" font-family="IBM Plex Mono, monospace">2 отсек · рулевой</text>
+              <text x="321" y="74" text-anchor="middle" fill="#e8edf2" font-size="14" font-weight="600" font-family="IBM Plex Sans, sans-serif">БИП + ПАД + РМ</text>
+              <text x="321" y="90" text-anchor="middle" fill="#b7cade" font-size="10.5" font-family="IBM Plex Sans, sans-serif">ПУД · ДУС · блок взвед.</text>
+            </g>
+
+            <!-- Fins hint on compartment 2 -->
+            <polygon points="274,34 294,16 312,16 306,34" fill="#1f2e3b" stroke="#5ea9d6" stroke-width="1"/>
+            <polygon points="274,102 294,120 312,120 306,102" fill="#1f2e3b" stroke="#5ea9d6" stroke-width="1"/>
+
+            <!-- Compartment 3: Warhead 9N312F -->
+            <g class="map-section" role="button" tabindex="0" data-jump="#ticket-4" aria-label="Отсек 3: боевое снаряжение 9Н312Ф и взрыватель 9Э249. Перейти к билету 4">
+              <rect class="hull" x="420" y="34" width="182" height="68" rx="4" fill="#261c1a" stroke="#d96b52" stroke-width="1.8"/>
+              <text x="511" y="56" text-anchor="middle" fill="#ed9b87" font-size="11" font-family="IBM Plex Mono, monospace">3 отсек · 9Н312Ф</text>
+              <text x="511" y="74" text-anchor="middle" fill="#e8edf2" font-size="14" font-weight="600" font-family="IBM Plex Sans, sans-serif">БЧ + 9Э249 + ВГ</text>
+              <text x="511" y="90" text-anchor="middle" fill="#e0bfb7" font-size="10.5" font-family="IBM Plex Sans, sans-serif">ОКФАЛ-20 · трубка 4 пров.</text>
+            </g>
+
+            <!-- Compartment 4: Propulsion -->
+            <g class="map-section" role="button" tabindex="0" data-jump="#ticket-8" aria-label="Отсек 4: двигательная установка (МД и СД). Перейти к билету 8">
+              <rect class="hull" x="614" y="34" width="186" height="68" rx="4" fill="#1d2226" stroke="#3b4b5e" stroke-width="1.5"/>
+              <text x="707" y="56" text-anchor="middle" fill="#96a6b8" font-size="11" font-family="IBM Plex Mono, monospace">4 отсек · ДУ</text>
+              <text x="707" y="74" text-anchor="middle" fill="#e8edf2" font-size="14" font-weight="600" font-family="IBM Plex Sans, sans-serif">МД + СД</text>
+              <text x="707" y="90" text-anchor="middle" fill="#96a6b8" font-size="10.5" font-family="IBM Plex Sans, sans-serif">гексоген в МД · замедл. 0,4 с</text>
+            </g>
+
+            <!-- Power bus from BIP to OGS and Warhead -->
+            <path d="M270 34 L270 22 L150 22 L150 32" fill="none" stroke="#5ea9d6" stroke-width="2" marker-end="url(#arr-steel)"/>
+            <text x="210" y="16" text-anchor="middle" fill="#7fc1e8" font-size="10" font-family="IBM Plex Mono, monospace">40 / 20 В</text>
+
+            <!-- 4 wires through tube -->
+            <path d="M368 102 L368 128 L536 128 L536 104" fill="none" stroke="#e5a644" stroke-width="2" marker-end="url(#arr-amber)"/>
+            <text x="452" y="143" text-anchor="middle" fill="#f0c372" font-size="10" font-family="IBM Plex Mono, monospace">40 В · 4 провода через трубку БЧ</text>
+
+            <!-- Detonation transfer VG -> MD -->
+            <path d="M602 68 L612 68" fill="none" stroke="#d96b52" stroke-width="3" marker-end="url(#arr-signal)"/>
+            <path d="M578 34 L578 22 L680 22 L680 32" fill="none" stroke="#d96b52" stroke-width="2" stroke-dasharray="4 3" marker-end="url(#arr-signal)"/>
+            <text x="630" y="16" text-anchor="middle" fill="#ed9b87" font-size="10" font-family="IBM Plex Mono, monospace">импульс ВГ → МД</text>
+          </svg>
+          <p class="map-caption">
+            <span class="legend-item"><span class="legend-swatch" style="background:#5ea9d6"></span>питание от БИП</span>
+            <span class="legend-item"><span class="legend-swatch" style="background:#e5a644"></span>4 провода (ЭВ1 и боевая цепь В1)</span>
+            <span class="legend-item"><span class="legend-swatch" style="background:#d96b52"></span>детонация БЧ → трубка → ВГ → остатки МД</span>
+            <span>Нажми на любой отсек, чтобы перейти к его билету.</span>
+          </p>
+        </div>
+      </section>
+
+      <!-- Interactive Stand A: Fuze 9E249 & Closures -->
+      <section class="section-block" id="stand-fuze" aria-labelledby="stand-fuze-title">
+        <div class="stand-panel">
+          <div class="stand-head">
+            <h3 id="stand-fuze-title">Стенд А – взведение и все замыкания взрывателя 9Э249</h3>
+            <span class="stand-badge" id="fuze-badge">Безопасно · обе ступени на месте</span>
+          </div>
+          <p class="stand-desc">Переключай этапы полёта, чтобы увидеть, <strong>почему и как</strong> замыкаются цепи: механический размыкатель в розетке РО, контактная группа В1 на поворотной втулке ПДУ, магнитное поле ГМД1, ударный ГМД2 и самоликвидатор.</p>
+
+          <div class="step-tabs" role="tablist" aria-label="Этапы работы взрывателя 9Э249" id="fuze-tabs"></div>
+
+          <div class="svg-stage">
+            <svg id="fuze-svg" viewBox="0 0 828 300" role="img" aria-label="Интерактивная схема взведения и замыканий взрывателя 9Э249">
+              <!-- Ground / bus framing -->
+              <rect x="8" y="8" width="812" height="284" rx="8" fill="#0d141b" stroke="#22303e" stroke-width="1"/>
+
+              <!-- Zone headers -->
+              <text x="86" y="30" text-anchor="middle" fill="#96a6b8" font-size="11" font-family="IBM Plex Mono, monospace">РОЗЕТКА РО</text>
+              <text x="380" y="30" text-anchor="middle" fill="#96a6b8" font-size="11" font-family="IBM Plex Mono, monospace">ПДУ И ВЗВЕДЕНИЕ (9Э249)</text>
+              <text x="688" y="30" text-anchor="middle" fill="#96a6b8" font-size="11" font-family="IBM Plex Mono, monospace">ПОДРЫВ И ЦЕЛЬ</text>
+
+              <!-- Vertical zone dividers -->
+              <line x1="176" y1="22" x2="176" y2="278" stroke="#22303e" stroke-dasharray="4 4"/>
+              <line x1="564" y1="22" x2="564" y2="278" stroke="#22303e" stroke-dasharray="4 4"/>
+
+              <!-- 40V Cap block -->
+              <rect x="24" y="48" width="124" height="44" rx="5" fill="#152432" stroke="#5ea9d6" stroke-width="1.5"/>
+              <text x="86" y="66" text-anchor="middle" fill="#e8edf2" font-size="11" font-weight="600" font-family="IBM Plex Sans, sans-serif">Конд. блока взв.</text>
+              <text x="86" y="82" text-anchor="middle" fill="#7fc1e8" font-size="10.5" font-family="IBM Plex Mono, monospace">40 В (пуск)</text>
+
+              <!-- Fin + RO breaker (Closure #1) -->
+              <g id="svg-fins">
+                <rect x="34" y="114" width="104" height="58" rx="5" fill="#161e26" stroke="#3b4b5e" stroke-width="1.4"/>
+                <text x="86" y="131" text-anchor="middle" fill="#cfd8e3" font-size="10.5" font-family="IBM Plex Sans, sans-serif">Рули и размык. РО</text>
+                <!-- Fin bar -->
+                <rect id="svg-fin-blade" x="48" y="142" width="32" height="10" rx="2" fill="#5b6d82"/>
+                <!-- Contact fixed pins -->
+                <circle cx="96" cy="150" r="4" fill="#cfd8e3"/>
+                <circle cx="122" cy="150" r="4" fill="#cfd8e3"/>
+                <!-- Moving contact arm -->
+                <line id="svg-ro-arm" x1="96" y1="150" x2="119" y2="137" stroke="#96a6b8" stroke-width="3" stroke-linecap="round"/>
+                <text id="svg-ro-label" x="86" y="166" text-anchor="middle" fill="#96a6b8" font-size="9.5" font-family="IBM Plex Mono, monospace">разомкнут</text>
+              </g>
+
+              <!-- Wire 40V cap -> RO switch -->
+              <path id="wire-cap-ro" d="M86 92 L86 114" fill="none" stroke="#5ea9d6" stroke-width="2.2"/>
+
+              <!-- Wire RO switch -> Chokes -> EV1 (Launch circuit 1-3) -->
+              <path id="wire-ev1" d="M138 150 L196 150 L196 76 L220 76" fill="none" stroke="#3b4b5e" stroke-width="2.4"/>
+              <text x="196" y="48" text-anchor="middle" fill="#96a6b8" font-size="9.5" font-family="IBM Plex Mono, monospace">цепь 1–3</text>
+
+              <!-- Two chokes box -->
+              <rect x="220" y="58" width="60" height="36" rx="4" fill="#161e26" stroke="#3b4b5e" stroke-width="1.3"/>
+              <text x="250" y="74" text-anchor="middle" fill="#cfd8e3" font-size="9.5" font-family="IBM Plex Sans, sans-serif">2 дросс.</text>
+              <text x="250" y="86" text-anchor="middle" fill="#96a6b8" font-size="8.5" font-family="IBM Plex Mono, monospace">защита</text>
+
+              <path id="wire-choke-ev1" d="M280 76 L300 76" fill="none" stroke="#3b4b5e" stroke-width="2.4"/>
+
+              <!-- EV1 -->
+              <rect id="box-ev1" x="300" y="58" width="56" height="36" rx="4" fill="#161e26" stroke="#3b4b5e" stroke-width="1.5"/>
+              <text x="328" y="80" text-anchor="middle" fill="#e8edf2" font-size="11.5" font-weight="600" font-family="IBM Plex Mono, monospace">ЭВ1</text>
+
+              <!-- EV1 -> Pyro stopper and Self-liquidation -->
+              <path id="wire-ev1-pyro" d="M356 76 L392 76" fill="none" stroke="#3b4b5e" stroke-width="2.2"/>
+              <path id="wire-ev1-sl" d="M328 94 L328 242 L582 242" fill="none" stroke="#3b4b5e" stroke-width="2" stroke-dasharray="5 3"/>
+              <text x="454" y="256" text-anchor="middle" fill="#96a6b8" font-size="9.5" font-family="IBM Plex Mono, monospace">самоликвидатор (15…17 с)</text>
+
+              <!-- Pyro safety stopper (II stage) -->
+              <rect id="box-pyro" x="392" y="54" width="144" height="44" rx="5" fill="#161e26" stroke="#3b4b5e" stroke-width="1.5"/>
+              <text x="464" y="72" text-anchor="middle" fill="#e8edf2" font-size="10.5" font-weight="600" font-family="IBM Plex Sans, sans-serif">Пиропредохр. (II ступ.)</text>
+              <text id="svg-pyro-label" x="464" y="88" text-anchor="middle" fill="#96a6b8" font-size="9.5" font-family="IBM Plex Mono, monospace">стопор держит · 1…1,9 с</text>
+
+              <!-- Rotating sleeve PDU -->
+              <g id="svg-pdu-zone">
+                <rect x="266" y="116" width="270" height="92" rx="6" fill="#141c24" stroke="#3b4b5e" stroke-width="1.4"/>
+                <text x="342" y="133" text-anchor="middle" fill="#cfd8e3" font-size="10" font-family="IBM Plex Sans, sans-serif">Поворотная втулка с КД</text>
+
+                <!-- Stopper I (inertial >9g) -->
+                <rect id="box-inertial" x="280" y="144" width="110" height="50" rx="4" fill="#161e26" stroke="#3b4b5e" stroke-width="1.4"/>
+                <text x="335" y="164" text-anchor="middle" fill="#e8edf2" font-size="10" font-weight="600" font-family="IBM Plex Sans, sans-serif">Инерц. стопор</text>
+                <text id="svg-inert-label" x="335" y="180" text-anchor="middle" fill="#96a6b8" font-size="9.5" font-family="IBM Plex Mono, monospace">I ступ.: заперт</text>
+
+                <!-- Sleeve / KD capsule moving down onto Detonator axis -->
+                <rect id="box-det-fuze" x="424" y="176" width="96" height="24" rx="3" fill="#1d242c" stroke="#4d5e72" stroke-width="1.3"/>
+                <text x="472" y="192" text-anchor="middle" fill="#cfd8e3" font-size="9.5" font-family="IBM Plex Mono, monospace">Детон. взрыв.</text>
+
+                <g id="svg-kd-group" transform="translate(-38, 0)">
+                  <rect id="box-kd" x="444" y="140" width="56" height="26" rx="4" fill="#2a221d" stroke="#e5a644" stroke-width="1.5"/>
+                  <text x="472" y="157" text-anchor="middle" fill="#f3c87b" font-size="10.5" font-weight="700" font-family="IBM Plex Mono, monospace">КД</text>
+                </g>
+              </g>
+
+              <!-- Pyro stopper vertical pin into sleeve -->
+              <line id="svg-pyro-pin" x1="472" y1="98" x2="472" y2="128" stroke="#e5a644" stroke-width="4" stroke-linecap="round"/>
+
+              <!-- BIP 40V -> V1 contact group (Closure #2) -->
+              <rect x="24" y="206" width="124" height="44" rx="5" fill="#152432" stroke="#5ea9d6" stroke-width="1.5"/>
+              <text x="86" y="224" text-anchor="middle" fill="#e8edf2" font-size="11" font-weight="600" font-family="IBM Plex Sans, sans-serif">БИП (в полёте)</text>
+              <text x="86" y="240" text-anchor="middle" fill="#7fc1e8" font-size="10.5" font-family="IBM Plex Mono, monospace">40 ± 2 В (цепь 1–2)</text>
+
+              <path id="wire-bip-v1" d="M148 228 L204 228" fill="none" stroke="#5ea9d6" stroke-width="2.2"/>
+
+              <!-- V1 Switch -->
+              <rect x="204" y="208" width="112" height="42" rx="5" fill="#161e26" stroke="#3b4b5e" stroke-width="1.4"/>
+              <text x="260" y="224" text-anchor="middle" fill="#cfd8e3" font-size="10" font-family="IBM Plex Mono, monospace">В1 (на втулке)</text>
+              <circle cx="236" cy="238" r="4" fill="#cfd8e3"/>
+              <circle cx="284" cy="238" r="4" fill="#cfd8e3"/>
+              <line id="svg-v1-arm" x1="236" y1="238" x2="278" y2="225" stroke="#96a6b8" stroke-width="3" stroke-linecap="round"/>
+
+              <!-- Mechanical dashed link from sleeve to V1 -->
+              <line x1="296" y1="208" x2="296" y2="196" stroke="#96a6b8" stroke-width="1.2" stroke-dasharray="3 2"/>
+
+              <!-- Wire V1 -> C1/C2 -->
+              <path id="wire-v1-caps" d="M316 228 L354 228 L354 224 L424 224" fill="none" stroke="#3b4b5e" stroke-width="2.2"/>
+
+              <!-- C1, C2 box -->
+              <rect id="box-caps" x="424" y="213" width="112" height="24" rx="4" fill="#161e26" stroke="#3b4b5e" stroke-width="1.4"/>
+              <text id="svg-caps-label" x="480" y="229" text-anchor="middle" fill="#96a6b8" font-size="10" font-family="IBM Plex Mono, monospace">С1, С2 (не зар.)</text>
+
+              <!-- Target & branch boxes -->
+              <!-- Branch A: GMD1 -->
+              <rect id="box-gmd1" x="582" y="48" width="128" height="58" rx="5" fill="#161e26" stroke="#3b4b5e" stroke-width="1.5"/>
+              <text x="646" y="67" text-anchor="middle" fill="#e8edf2" font-size="11" font-weight="600" font-family="IBM Plex Sans, sans-serif">ГМД1 (вихревой)</text>
+              <text x="646" y="83" text-anchor="middle" fill="#96a6b8" font-size="9.5" font-family="IBM Plex Mono, monospace">металл ≥ 80 м/с</text>
+              <text id="svg-gmd1-sub" x="646" y="97" text-anchor="middle" fill="#96a6b8" font-size="9" font-family="IBM Plex Mono, monospace">ЭВ3 → КД</text>
+
+              <!-- Eddy current visual ring for GMD1 -->
+              <g id="svg-eddy-fx" opacity="0">
+                <rect x="722" y="48" width="76" height="58" rx="4" fill="#2c2420" stroke="#e5a644" stroke-width="1.5"/>
+                <text x="760" y="64" text-anchor="middle" fill="#f3c87b" font-size="9.5" font-weight="600" font-family="IBM Plex Sans, sans-serif">обшивка</text>
+                <ellipse cx="760" cy="79" rx="18" ry="6.5" fill="none" stroke="#e5a644" stroke-width="1.8" stroke-dasharray="4 2"/>
+                <text x="760" y="100" text-anchor="middle" fill="#f3c87b" font-size="8.5" font-family="IBM Plex Mono, monospace">вихр. токи</text>
+                <line x1="710" y1="77" x2="722" y2="77" stroke="#e5a644" stroke-width="2.5"/>
+              </g>
+
+              <!-- Branch B: GMD2 -->
+              <rect id="box-gmd2" x="582" y="122" width="216" height="52" rx="5" fill="#161e26" stroke="#3b4b5e" stroke-width="1.5"/>
+              <text x="690" y="142" text-anchor="middle" fill="#e8edf2" font-size="11" font-weight="600" font-family="IBM Plex Sans, sans-serif">ГМД2 (ударный) → ЭВ2</text>
+              <text x="690" y="158" text-anchor="middle" fill="#96a6b8" font-size="9.5" font-family="IBM Plex Mono, monospace">замедлитель → иниц. заряд → КД</text>
+
+              <!-- Branch C: SL -->
+              <rect id="box-sl" x="582" y="220" width="112" height="44" rx="5" fill="#161e26" stroke="#3b4b5e" stroke-width="1.5"/>
+              <text x="638" y="239" text-anchor="middle" fill="#e8edf2" font-size="10.5" font-weight="600" font-family="IBM Plex Sans, sans-serif">Самоликвид.</text>
+              <text id="svg-sl-label" x="638" y="254" text-anchor="middle" fill="#96a6b8" font-size="9.5" font-family="IBM Plex Mono, monospace">15…17 с</text>
+
+              <!-- Warhead + VG + MD output box -->
+              <rect id="box-boom" x="706" y="190" width="94" height="74" rx="5" fill="#1c1818" stroke="#4d3430" stroke-width="1.5"/>
+              <text x="753" y="212" text-anchor="middle" fill="#e8edf2" font-size="11.5" font-weight="700" font-family="IBM Plex Sans, sans-serif">БЧ + ВГ</text>
+              <text x="753" y="229" text-anchor="middle" fill="#96a6b8" font-size="9.5" font-family="IBM Plex Mono, monospace">ОКФАЛ-20</text>
+              <text id="svg-boom-sub" x="753" y="246" text-anchor="middle" fill="#96a6b8" font-size="9" font-family="IBM Plex Mono, monospace">→ ост. МД</text>
+
+              <!-- Links from C1/C2 and branches to boom -->
+              <path id="wire-caps-gmd" d="M536 224 L574 224 L574 77 L582 77" fill="none" stroke="#3b4b5e" stroke-width="2"/>
+              <path id="wire-caps-gmd2" d="M574 148 L582 148" fill="none" stroke="#3b4b5e" stroke-width="2"/>
+              <path id="wire-gmd1-boom" d="M646 106 L646 114 L810 114 L810 227 L800 227" fill="none" stroke="#3b4b5e" stroke-width="2" stroke-dasharray="4 3"/>
+              <path id="wire-gmd2-boom" d="M753 174 L753 190" fill="none" stroke="#3b4b5e" stroke-width="2"/>
+              <path id="wire-sl-boom" d="M694 242 L706 242" fill="none" stroke="#3b4b5e" stroke-width="2"/>
+            </svg>
+          </div>
+
+          <div class="sim-readout" aria-live="polite">
+            <div class="sim-card">
+              <h4>Механика</h4>
+              <p id="fuze-mech"></p>
+            </div>
+            <div class="sim-card elec">
+              <h4>Электричество и цепи</h4>
+              <p id="fuze-elec"></p>
+            </div>
+            <div class="sim-card why">
+              <h4>Зачем это нужно</h4>
+              <p id="fuze-why"></p>
+            </div>
+          </div>
+
+          <div class="sim-step-nav">
+            <span class="ticket-pages" id="fuze-step-title"></span>
+            <div class="controls-row">
+              <button type="button" class="btn" id="fuze-prev">← Предыдущий</button>
+              <button type="button" class="btn" id="fuze-next">Следующий →</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Interactive Stand B: BIP Mechanics -->
+      <section class="section-block" id="stand-bip" aria-labelledby="stand-bip-title">
+        <div class="stand-panel stand-bip">
+          <div class="stand-head">
+            <h3 id="stand-bip-title">Стенд Б – механика БИП: ПАД → турбогенератор → двухконтурная стабилизация</h3>
+            <span class="stand-badge" id="bip-mode-badge">Номинальная нагрузка</span>
+          </div>
+          <p class="stand-desc">Двигай ползунок оборотов, чтобы увидеть частоту тока <code>f = Zp · n / 60</code> (Zp = 10) и синусоиду ЭДС, поверни звёздочку 49КФ на пол-зуба и сравни режим номинальной нагрузки со скачком давления ПАД.</p>
+
+          <div class="bip-controls">
+            <div class="slider-group">
+              <div class="slider-label-row">
+                <label for="bip-rpm">Частота вращения турбины <strong>n</strong></label>
+                <span class="slider-value" id="bip-rpm-readout">13 500 об/мин</span>
+              </div>
+              <input type="range" id="bip-rpm" min="9000" max="18000" step="500" value="13500">
+            </div>
+            <div class="controls-row">
+              <button type="button" class="btn is-active" id="bip-mode-nominal">Номинальная нагрузка</button>
+              <button type="button" class="btn btn-amber" id="bip-mode-surge">Сброс нагрузки / скачок ПАД</button>
+              <button type="button" class="btn" id="bip-step-tooth">Повернуть на ½ зуба (18°)</button>
+            </div>
+          </div>
+
+          <div class="svg-stage">
+            <svg id="bip-svg" viewBox="0 0 820 278" role="img" aria-label="Интерактивная схема турбогенератора и стабилизатора-выпрямителя БИП">
+              <rect x="8" y="8" width="804" height="262" rx="8" fill="#0d141b" stroke="#22303e"/>
+
+              <!-- Left: Inductance generator cross section -->
+              <text x="148" y="30" text-anchor="middle" fill="#96a6b8" font-size="11" font-family="IBM Plex Mono, monospace">ТУРБОГЕНЕРАТОР (49КФ + 10МДК)</text>
+              <circle cx="148" cy="142" r="90" fill="#141e27" stroke="#3b4b5e" stroke-width="1.5"/>
+
+              <!-- Magnetic poles N and S -->
+              <rect x="116" y="42" width="64" height="22" rx="3" fill="#213547" stroke="#5ea9d6" stroke-width="1.5"/>
+              <text x="148" y="57" text-anchor="middle" fill="#93cef2" font-size="12" font-weight="700" font-family="IBM Plex Mono, monospace">N</text>
+              <rect x="116" y="220" width="64" height="22" rx="3" fill="#3a2320" stroke="#d96b52" stroke-width="1.5"/>
+              <text x="148" y="235" text-anchor="middle" fill="#f3a694" font-size="12" font-weight="700" font-family="IBM Plex Mono, monospace">S</text>
+
+              <!-- Flux lines -->
+              <g id="bip-flux-lines" stroke="#5ea9d6" stroke-width="1.6" fill="none" opacity="0.85">
+                <path d="M148 64 L148 220"/>
+                <path d="M132 64 C96 108 96 176 132 220"/>
+                <path d="M164 64 C200 108 200 176 164 220"/>
+              </g>
+
+              <!-- 10-tooth rotor star (rendered by JS) -->
+              <g id="bip-rotor" transform="translate(148, 142)"></g>
+
+              <!-- Gas nozzle indicator -->
+              <path d="M236 104 L214 118" stroke="#e5a644" stroke-width="4" stroke-linecap="round"/>
+              <text x="234" y="96" text-anchor="middle" fill="#f0c372" font-size="9.5" font-family="IBM Plex Mono, monospace">ПАД 17°</text>
+
+              <!-- Center: live sine waveform -->
+              <text x="366" y="30" text-anchor="middle" fill="#96a6b8" font-size="11" font-family="IBM Plex Mono, monospace">ЭДС СТАТОРА (f = Zp·n/60)</text>
+              <rect x="272" y="48" width="188" height="100" rx="6" fill="#101821" stroke="#293543"/>
+              <line x1="278" y1="86" x2="454" y2="86" stroke="#2b3a4a" stroke-dasharray="3 3"/>
+              <path id="bip-wave-path" d="" fill="none" stroke="#5ea9d6" stroke-width="2.2"/>
+              <text id="bip-tooth-state" x="366" y="138" text-anchor="middle" fill="#cfd8e3" font-size="9.4" font-family="IBM Plex Mono, monospace">зуб напротив N/S: зазор мин.</text>
+
+              <!-- Magnetic braking indicator -->
+              <rect id="bip-brake-box" x="272" y="164" width="188" height="78" rx="6" fill="#141d26" stroke="#293543" stroke-width="1.3"/>
+              <text x="366" y="185" text-anchor="middle" fill="#e8edf2" font-size="10.5" font-weight="600" font-family="IBM Plex Sans, sans-serif">Потери и торможение вала</text>
+              <text id="bip-brake-1" x="284" y="206" fill="#96a6b8" font-size="9.8" font-family="IBM Plex Mono, monospace">1. Стабилитрон: закрыт</text>
+              <text id="bip-brake-2" x="284" y="226" fill="#96a6b8" font-size="9.8" font-family="IBM Plex Mono, monospace">2. Вихр. токи: фон</text>
+
+              <!-- Right: 3 chains structural diagram -->
+              <text x="642" y="30" text-anchor="middle" fill="#96a6b8" font-size="11" font-family="IBM Plex Mono, monospace">СТАБИЛИЗАТОР-ВЫПРЯМИТЕЛЬ</text>
+
+              <!-- Load circuit -->
+              <rect x="486" y="48" width="310" height="62" rx="6" fill="#131e28" stroke="#5ea9d6" stroke-width="1.3"/>
+              <text x="498" y="65" fill="#7fc1e8" font-size="9.5" font-family="IBM Plex Mono, monospace">Цепь нагрузки</text>
+              <rect x="498" y="73" width="84" height="28" rx="4" fill="#192836" stroke="#456582"/>
+              <text x="540" y="91" text-anchor="middle" fill="#e8edf2" font-size="9.5" font-family="IBM Plex Sans, sans-serif">Трансф. 1</text>
+              <rect x="594" y="73" width="90" height="28" rx="4" fill="#192836" stroke="#456582"/>
+              <text x="639" y="91" text-anchor="middle" fill="#e8edf2" font-size="9.5" font-family="IBM Plex Sans, sans-serif">Д7–Д10 (+20 В)</text>
+              <rect x="696" y="73" width="90" height="28" rx="4" fill="#192836" stroke="#456582"/>
+              <text x="741" y="91" text-anchor="middle" fill="#e8edf2" font-size="9.5" font-family="IBM Plex Sans, sans-serif">Д3–Д6 (+40 В)</text>
+
+              <!-- Control circuit -->
+              <rect id="bip-ctrl-frame" x="486" y="122" width="310" height="58" rx="6" fill="#161d24" stroke="#3b4b5e" stroke-width="1.3"/>
+              <text x="498" y="139" fill="#96a6b8" font-size="9.5" font-family="IBM Plex Mono, monospace">Цепь управления (Контур 1)</text>
+              <rect id="bip-bridge-box" x="498" y="146" width="144" height="26" rx="4" fill="#1b242e" stroke="#3b4b5e"/>
+              <text x="570" y="163" text-anchor="middle" fill="#e8edf2" font-size="9.5" font-family="IBM Plex Sans, sans-serif">Мост ПП1, R1–R3 (стаб.)</text>
+              <rect id="bip-amp-box" x="656" y="146" width="130" height="26" rx="4" fill="#1b242e" stroke="#3b4b5e"/>
+              <text x="721" y="163" text-anchor="middle" fill="#e8edf2" font-size="9.5" font-family="IBM Plex Sans, sans-serif">Усил. обр. связи (Т)</text>
+
+              <!-- Regulation circuit -->
+              <rect id="bip-reg-frame" x="486" y="192" width="310" height="62" rx="6" fill="#161d24" stroke="#3b4b5e" stroke-width="1.3"/>
+              <text x="498" y="209" fill="#96a6b8" font-size="9.5" font-family="IBM Plex Mono, monospace">Цепь регулирования (Контур 2)</text>
+              <rect id="bip-tg-box" x="498" y="217" width="84" height="28" rx="4" fill="#1b242e" stroke="#3b4b5e"/>
+              <text x="540" y="235" text-anchor="middle" fill="#e8edf2" font-size="9.5" font-family="IBM Plex Sans, sans-serif">Wтг + Скомп</text>
+              <rect id="bip-choke-box" x="594" y="217" width="90" height="28" rx="4" fill="#1b242e" stroke="#3b4b5e"/>
+              <text x="639" y="235" text-anchor="middle" fill="#e8edf2" font-size="9.5" font-family="IBM Plex Sans, sans-serif">Дросс. упр.</text>
+              <rect id="bip-sat-box" x="696" y="217" width="90" height="28" rx="4" fill="#1b242e" stroke="#3b4b5e"/>
+              <text x="741" y="235" text-anchor="middle" fill="#e8edf2" font-size="9" font-family="IBM Plex Sans, sans-serif">Др. насыщ.</text>
+
+              <!-- Connecting feedback line -->
+              <path id="bip-fb-line" d="M486 228 L470 228 L470 202 L460 202" fill="none" stroke="#3b4b5e" stroke-width="2"/>
+            </svg>
+          </div>
+
+          <div class="bip-metrics">
+            <div class="metric-box">
+              <span class="metric-label">Частота f = Zp·n/60</span>
+              <span class="metric-value" id="metric-freq">2250 Гц</span>
+            </div>
+            <div class="metric-box">
+              <span class="metric-label">Напряжение 40 / 20 В</span>
+              <span class="metric-value" id="metric-volt">40,0 / 20,0 В</span>
+            </div>
+            <div class="metric-box">
+              <span class="metric-label">Стабилитрон</span>
+              <span class="metric-value" id="metric-zener">закрыт</span>
+            </div>
+            <div class="metric-box">
+              <span class="metric-label">Дроссель насыщения</span>
+              <span class="metric-value" id="metric-sat">минимальные потери</span>
+            </div>
+          </div>
+
+          <div class="bip-summary-box" id="bip-summary-text"></div>
+        </div>
+      </section>
+
+      <!-- Tickets section -->
+      <section class="section-block" id="tickets-section" aria-labelledby="tickets-title">
+        <div class="section-header">
+          <h2 id="tickets-title">Экзаменационные билеты (1–8)</h2>
+          <p class="section-subtitle">Ответы открываются по клику, работает поиск Ctrl+F даже по свёрнутым билетам.</p>
+        </div>
+
+        <div class="controls-bar">
+          <div class="controls-row split">
+            <div class="filter-group" role="group" aria-label="Фильтр по темам" id="block-filters"></div>
+            <div class="search-wrap">
+              <label for="ticket-search" class="sr-only">Поиск по тексту билетов</label>
+              <input type="search" id="ticket-search" class="search-input" placeholder="Поиск: ОКФАЛ, В1, 49КФ, 0,72…" autocomplete="off">
+              <button type="button" class="search-clear" id="search-clear" aria-label="Очистить поиск">×</button>
+            </div>
+          </div>
+          <div class="controls-row">
+            <button type="button" class="btn btn-amber" id="exam-mode-btn" aria-pressed="false">Режим билета (скрыть ответы)</button>
+            <button type="button" class="btn" id="random-ticket-btn">Случайный билет</button>
+            <button type="button" class="btn command-toggle" id="toggle-all-btn" aria-expanded="true">
+              <span class="expand-text">Развернуть все</span>
+              <span class="collapse-text">Свернуть все</span>
+            </button>
+          </div>
+          <div class="exam-banner" id="exam-banner" role="status">
+            Включён режим билета: попробуй сначала проговорить ответ вслух по названию вопроса, потом открой билет и сверься с блоком «Ответ за 30 секунд» и чек-листом.
+          </div>
+        </div>
+
+        <div class="tickets-list" id="tickets-container" aria-label="Список билетов"></div>
+        <div class="no-results" id="no-results" hidden>По этому запросу билеты не найдены. Сбрось фильтр или очисти строку поиска.</div>
+      </section>
+
+      <!-- Summary specs table -->
+      <section class="section-block" id="summary-specs" aria-labelledby="summary-title">
+        <div class="section-header">
+          <h2 id="summary-title">Сводная шпаргалка цифр и ТХ</h2>
+          <p class="section-subtitle">Все ключевые параметры в одной таблице для быстрого повторения перед ответом.</p>
+        </div>
+        <div class="table-wrap">
+          <table class="spec-table">
+            <caption>БИП, ПАД, НИП 9Б238, боевое снаряжение 9Н312Ф, взрыватель 9Э249 и циклограмма пуска</caption>
+            <thead>
+              <tr>
+                <th scope="col">Узел (страницы)</th>
+                <th scope="col">Параметр</th>
+                <th scope="col">Значение</th>
+              </tr>
+            </thead>
+            <tbody id="summary-tbody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Atlas of textbook figures and breakdowns -->
+      <section class="section-block" id="figures-atlas" aria-labelledby="atlas-title">
+        <div class="section-header">
+          <h2 id="atlas-title">Атлас рисунков из учебника и их разбор (9 схем)</h2>
+          <p class="section-subtitle">Все ключевые иллюстрации пособия с расшифровкой каждой выноски. Нажми на схему, чтобы открыть крупно.</p>
+        </div>
+        <div class="atlas-grid" id="atlas-container"></div>
+      </section>
+
+      <!-- 10 tricky professor questions -->
+      <section class="section-block" id="prof-questions" aria-labelledby="prof-title">
+        <div class="section-header">
+          <h2 id="prof-title">10 каверзных вопросов преподавателя</h2>
+          <p class="section-subtitle">Короткие точные ответы «почему именно так, а не иначе».</p>
+        </div>
+        <div class="traps-accordion" id="prof-container"></div>
+      </section>
+    </main>
+  </div>
+
+  <footer class="site-footer">
+    <span>Конспект собран по учебному пособию ТПУ «Устройство и эксплуатация ПЗРК 9К38 «Игла»» (2020).</span>
+    <span>Отметки о выученных билетах хранятся локально в этом браузере.</span>
+  </footer>
+
+  <dialog class="lightbox" id="lightbox" aria-labelledby="lightbox-caption">
+    <div class="lightbox-head">
+      <p class="lightbox-caption" id="lightbox-caption"></p>
+      <button type="button" class="lightbox-close" id="lightbox-close">Закрыть (Esc)</button>
+    </div>
+    <div class="lightbox-stage">
+      <div class="lightbox-plate">
+        <img id="lightbox-img" src="" alt="">
+      </div>
+      <div class="lightbox-breakdown" id="lightbox-breakdown"></div>
+    </div>
+  </dialog>
+
+  <noscript>Для интерактивных стендов, поиска и фильтров включите JavaScript.</noscript>
+</body>
+</html>

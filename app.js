@@ -53,7 +53,7 @@ function topicSection(){
 }
 function home(){
  root.append(el('p','Экзамен / самостоятельная подготовка','eyebrow'),el('h1','Тренажёр к пересдаче'),el('p','Разбери вопросы по темам или потренируйся в экзаменационном режиме.','muted'));
- const signLink=el('a','Тренажёр условных знаков','btn secondary');signLink.href='signs.html';const signNav=box('row');signNav.append(signLink);root.append(signNav);
+ const signLink=el('a','Тренажёр условных знаков','btn secondary');signLink.href='signs.html';const iglaLink=el('a','ПЗРК «Игла»: БИП и БЧ','btn secondary');iglaLink.href='igla/';const signNav=box('row');signNav.append(signLink,iglaLink);root.append(signNav);
  const guideTemplate=document.getElementById('guide-template');
  if(guideTemplate){const content=guideTemplate.content.cloneNode(true),guide=content.querySelector('#guide');
   if(location.hash==='#guide'){guide.open=true;requestAnimationFrame(()=>guide.scrollIntoView({block:'start'}))}
